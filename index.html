@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mưa Tim">
+<meta name="apple-mobile-web-app-title" content="Hẹn Ngày 2026">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Ngô Quỳnh Anh — có yêu Bách không?">
-<title>Mưa Tim</title>
+<meta name="description" content="Which day would you choose to go on a date with me?">
+<title>Hẹn Ngày 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,500&display=swap">
@@ -24,6 +24,7 @@
     --rose-soft:#FFA8BF;
     --ember:#FFC9A0;
     --hint:#F6D9E2;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   }
 
   *{box-sizing:border-box;}
@@ -77,21 +78,21 @@
     background:radial-gradient(115% 85% at 50% 45%, rgba(0,0,0,0) 45%, rgba(9,3,8,.55) 100%);
   }
 
-  .name{
+  .stage{
     position:fixed;
     inset:0;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:clamp(14px, 2.4vh, 26px);
+    gap:clamp(12px, 2.2vh, 24px);
     pointer-events:none;
-    padding:env(safe-area-inset-top) 6vw calc(env(safe-area-inset-bottom) + 6vh);
+    padding:calc(env(safe-area-inset-top) + 4vh) 5vw calc(env(safe-area-inset-bottom) + 4vh);
   }
 
-  .name h1{
+  h1{
     margin:0;
-    font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family:var(--serif);
     font-style:italic;
     font-weight:500;
     font-size:clamp(38px, 8.6vw, 104px);
@@ -105,6 +106,7 @@
       0 0 46px rgba(255,46,99,.55),
       0 0 110px rgba(255,46,99,.35);
     animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both, breathe 6.5s ease-in-out 2.4s infinite;
+    transition:font-size .6s cubic-bezier(.2,.8,.2,1);
   }
 
   .rule{
@@ -114,6 +116,7 @@
     width:min(340px, 62vw);
     opacity:0;
     animation:fade 1.8s ease 1.1s forwards;
+    transition:width .6s ease;
   }
 
   .rule span{
@@ -142,9 +145,11 @@
 
   @keyframes fade{to{opacity:1;}}
 
+  /* ---- step 1: the question ---- */
+
   .ask{
     margin:0;
-    font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family:var(--serif);
     font-style:italic;
     font-weight:300;
     font-size:clamp(21px, 4.2vw, 40px);
@@ -162,14 +167,14 @@
     align-items:center;
     justify-content:center;
     gap:clamp(16px, 4vw, 34px);
-    margin-top:clamp(6px, 1.6vh, 16px);
+    margin-top:clamp(4px, 1.4vh, 14px);
     opacity:0;
     animation:fade 1.4s ease 2s forwards;
   }
 
   .btn{
     pointer-events:auto;
-    font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family:var(--serif);
     font-weight:600;
     font-size:clamp(17px, 2.6vw, 21px);
     letter-spacing:.19em;
@@ -208,44 +213,400 @@
     transition:left .26s cubic-bezier(.3,1.4,.5,1), top .26s cubic-bezier(.3,1.4,.5,1);
   }
 
-  .answer{
+  /* ---- step 2: the invitation ---- */
+
+  .invite{
     display:none;
     flex-direction:column;
     align-items:center;
-    gap:clamp(10px, 1.8vh, 18px);
-    text-align:center;
+    gap:clamp(12px, 2vh, 22px);
+    width:100%;
+    max-width:430px;
   }
 
-  .answer p{
+  .prompt{
     margin:0;
-    font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family:var(--serif);
     font-style:italic;
-    font-weight:500;
-    font-size:clamp(24px, 5vw, 52px);
-    line-height:1.2;
+    font-weight:300;
+    font-size:clamp(20px, 4.4vw, 34px);
+    line-height:1.25;
+    text-align:center;
     text-wrap:balance;
     color:#FFF3F7;
-    text-shadow:0 0 16px rgba(255,107,149,.8), 0 0 54px rgba(255,46,99,.6);
+    text-shadow:0 0 16px rgba(255,107,149,.7), 0 0 48px rgba(255,46,99,.5);
   }
 
-  .answer small{
-    font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  .cal{
+    pointer-events:auto;
+    width:100%;
+    padding:clamp(12px, 3vw, 18px);
+    border-radius:20px;
+    border:1px solid rgba(255,168,191,.24);
+    /* opaque enough that the numbers stay legible even where the rain is thickest */
+    background:linear-gradient(180deg, rgba(38,9,25,.9) 0%, rgba(22,7,16,.93) 100%);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    box-shadow:0 24px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
+  .cal-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:10px;
+  }
+
+  .cal-head h2{
+    margin:0;
+    flex:1;
+    text-align:center;
+    font-family:var(--serif);
     font-weight:600;
-    font-size:clamp(12px, 1.9vw, 15px);
-    letter-spacing:.26em;
+    font-size:clamp(15px, 3.4vw, 19px);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#FFF3F7;
+  }
+
+  .nav{
+    flex:none;
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:1px solid rgba(255,168,191,.3);
+    background:rgba(255,243,247,.05);
+    color:var(--rose-soft);
+    font-size:19px;
+    line-height:1;
+    cursor:pointer;
+    transition:background .2s ease, opacity .2s ease;
+  }
+
+  .nav:hover{background:rgba(255,46,99,.28);}
+  .nav:disabled{opacity:.25; cursor:default;}
+  .nav:focus-visible{outline:2px solid var(--ember); outline-offset:2px;}
+
+  .dow, .grid{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:3px;
+  }
+
+  .dow{margin-bottom:4px;}
+
+  .dow span{
+    text-align:center;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.1em;
     text-transform:uppercase;
     color:var(--rose-soft);
-    opacity:.85;
-    text-shadow:0 0 12px rgba(18,6,15,.9), 0 0 30px rgba(18,6,15,.7);
+    opacity:.6;
   }
 
-  body.done .ask,
-  body.done .choices{display:none;}
+  .day{
+    aspect-ratio:1;
+    min-height:36px;
+    display:grid;
+    place-items:center;
+    border:none;
+    border-radius:50%;
+    background:transparent;
+    color:#F6D9E2;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(14px, 3.4vw, 17px);
+    font-variant-numeric:tabular-nums;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease, color .2s ease;
+  }
 
-  body.done .answer{
+  .day:hover{background:rgba(255,107,149,.3);}
+  .day:focus-visible{outline:2px solid var(--ember); outline-offset:-2px;}
+  .day.empty{visibility:hidden;}
+  .day.past{opacity:.22; cursor:default;}
+  .day.past:hover{background:transparent;}
+
+  .day.chosen{
+    background:linear-gradient(180deg, var(--rose-mid) 0%, var(--rose-hot) 100%);
+    color:#FFF6F9;
+    transform:scale(1.06);
+    box-shadow:0 6px 22px rgba(255,46,99,.65);
+  }
+
+  .picked{
+    margin:0;
+    min-height:1.4em;
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(18px, 4vw, 26px);
+    text-align:center;
+    text-wrap:balance;
+    color:#FFF3F7;
+    text-shadow:0 0 10px rgba(18,6,15,.95), 0 0 14px rgba(255,107,149,.8), 0 0 40px rgba(255,46,99,.55);
+    opacity:0;
+    transition:opacity .6s ease;
+  }
+
+  .picked.show{opacity:1;}
+
+
+  /* ---- step 4: the itinerary ---- */
+
+  .plan{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(12px, 2vh, 20px);
+    width:100%;
+    max-width:430px;
+  }
+
+  body.planned .plan{
     display:flex;
-    animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;
   }
+
+  .plan-head{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .plan-head .eyebrow{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(11px, 2.2vw, 13px);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--rose-soft);
+    opacity:.75;
+  }
+
+  .plan-head .when{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(22px, 5vw, 34px);
+    color:#FFF3F7;
+    text-shadow:0 0 12px rgba(18,6,15,.9), 0 0 30px rgba(255,46,99,.6);
+  }
+
+  .stops{
+    list-style:none;
+    margin:0;
+    padding:clamp(14px, 3.5vw, 20px) clamp(12px, 3vw, 18px);
+    width:100%;
+    position:relative;
+    border-radius:20px;
+    border:1px solid rgba(255,168,191,.24);
+    background:linear-gradient(180deg, rgba(38,9,25,.9) 0%, rgba(22,7,16,.93) 100%);
+    box-shadow:0 24px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
+  /* the rail the whole day hangs from */
+  .stops::before{
+    content:'';
+    position:absolute;
+    left:calc(clamp(12px, 3vw, 18px) + 60px);
+    top:clamp(24px, 5vw, 32px);
+    bottom:clamp(24px, 5vw, 32px);
+    width:1px;
+    background:linear-gradient(180deg, rgba(255,168,191,0) 0%, rgba(255,168,191,.55) 10%, rgba(255,168,191,.55) 90%, rgba(255,168,191,0) 100%);
+  }
+
+  .stop{
+    position:relative;
+    display:grid;
+    grid-template-columns:52px 1fr;
+    gap:30px;
+    padding:clamp(7px, 1.6vw, 10px) 0;
+    opacity:0;
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay:calc(var(--i) * 110ms);
+  }
+
+  .stop::before{
+    content:'';
+    position:absolute;
+    left:56px;
+    top:calc(clamp(7px, 1.6vw, 10px) + 7px);
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--rose-mid);
+    box-shadow:0 0 12px rgba(255,46,99,.95);
+  }
+
+  .stop:last-child::before{
+    background:var(--ember);
+    box-shadow:0 0 14px rgba(255,201,160,.95);
+  }
+
+  .stop time{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(14px, 3vw, 16px);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.04em;
+    color:var(--rose-soft);
+    text-align:right;
+    padding-top:1px;
+  }
+
+  .stop .what{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+
+  .stop .what b{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(15px, 3.2vw, 18px);
+    color:#FFF3F7;
+  }
+
+  .stop .what span{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(13px, 2.9vw, 16px);
+    line-height:1.35;
+    color:var(--hint);
+    opacity:.72;
+  }
+
+  .again{
+    pointer-events:auto;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(14px, 2.8vw, 16px);
+    letter-spacing:.04em;
+    color:var(--rose-soft);
+    opacity:.65;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    transition:opacity .2s ease;
+  }
+
+  .again:hover{opacity:1;}
+  .again:focus-visible{outline:2px solid var(--ember); outline-offset:3px;}
+
+  /* ---- step 5: send it back to Bách ---- */
+
+  .send{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(8px, 1.6vh, 14px);
+    width:100%;
+  }
+
+  .send label{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(15px, 3vw, 18px);
+    color:var(--rose-soft);
+    text-shadow:0 0 10px rgba(18,6,15,.9);
+  }
+
+  .send textarea{
+    pointer-events:auto;
+    width:100%;
+    min-height:76px;
+    resize:vertical;
+    padding:12px 14px;
+    border-radius:14px;
+    border:1px solid rgba(255,168,191,.3);
+    background:rgba(22,7,16,.85);
+    color:#FFF3F7;
+    font-family:var(--serif);
+    font-size:clamp(15px, 3.2vw, 17px);
+    line-height:1.4;
+    -webkit-user-select:text;
+    user-select:text;
+  }
+
+  .send textarea::placeholder{color:var(--hint); opacity:.4; font-style:italic;}
+  .send textarea:focus{outline:none; border-color:rgba(255,107,149,.7); box-shadow:0 0 0 3px rgba(255,46,99,.18);}
+
+  .go{
+    pointer-events:auto;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(15px, 2.8vw, 18px);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    padding:.8em 2.4em;
+    min-height:50px;
+    border-radius:999px;
+    cursor:pointer;
+    color:#FFF6F9;
+    border:1px solid rgba(255,255,255,.38);
+    background:linear-gradient(180deg, var(--rose-mid) 0%, var(--rose-hot) 100%);
+    box-shadow:0 10px 34px rgba(255,46,99,.5), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+  }
+
+  .go:hover{box-shadow:0 14px 46px rgba(255,46,99,.68);}
+  .go:active{transform:scale(.97);}
+  .go:disabled{opacity:.5; cursor:default;}
+  .go:focus-visible{outline:2px solid var(--ember); outline-offset:3px;}
+
+  .status{
+    margin:0;
+    min-height:1.3em;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(15px, 3vw, 18px);
+    text-align:center;
+    text-wrap:balance;
+    color:#FFF3F7;
+    text-shadow:0 0 10px rgba(18,6,15,.95), 0 0 24px rgba(255,46,99,.55);
+  }
+
+  .status.warn{color:var(--ember);}
+
+  body.sent .send label,
+  body.sent .send textarea,
+  body.sent .go{display:none;}
+
+  body.planned .prompt,
+  body.planned .cal,
+  body.planned .picked{display:none;}
+
+  /* ---- stage switching ---- */
+
+  body.asked .ask,
+  body.asked .choices{display:none;}
+
+  body.asked h1{font-size:clamp(22px, 4.6vw, 34px);}
+  body.asked .rule{width:min(200px, 42vw);}
+
+  body.asked .stage{
+    justify-content:flex-start;
+    pointer-events:auto;
+    overflow-y:auto;
+  }
+
+  body.asked .invite{
+    display:flex;
+    animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  body.asked .hint{opacity:0;}
 
   .hint{
     position:fixed;
@@ -254,7 +615,7 @@
     bottom:calc(env(safe-area-inset-bottom) + clamp(18px, 4vh, 44px));
     margin:0;
     text-align:center;
-    font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family:var(--serif);
     font-style:italic;
     font-weight:300;
     font-size:clamp(15px, 2.2vw, 20px);
@@ -270,10 +631,12 @@
 
   @media (prefers-reduced-motion: reduce){
     .hint{transition:none;}
-    .name h1{animation:none; opacity:1;}
+    h1{animation:none; opacity:1;}
     .rule, .ask, .choices{animation:none; opacity:1;}
-    .btn, .no.loose{transition:none;}
-    body.done .answer{animation:none;}
+    .btn, .no.loose, .day, .nav, .opt{transition:none;}
+    body.asked .invite{animation:none;}
+    body.planned .plan{animation:none;}
+    .stop{animation:none; opacity:1;}
   }
 </style>
 </head>
@@ -282,27 +645,66 @@
 <div class="glow"></div>
 <canvas id="back"></canvas>
 <canvas id="front"></canvas>
-<div class="name">
+
+<div class="stage">
   <h1>Ngô Quỳnh Anh</h1>
+
   <div class="rule" aria-hidden="true">
     <span></span>
     <svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.4-8.5-11A4.9 4.9 0 0 1 12 7.3 4.9 4.9 0 0 1 20.5 10c0 5.6-8.5 11-8.5 11z"/></svg>
     <span></span>
   </div>
 
-  <p class="ask" id="ask">có yêu Bách không?</p>
+  <p class="ask">có yêu Bách không?</p>
 
   <div class="choices">
     <button type="button" class="btn yes" id="yes">Có</button>
     <button type="button" class="btn no" id="no">Không</button>
   </div>
 
-  <div class="answer">
-    <p>Đúng rồi, ấn có thì mới xinh &lt;3</p>
+  <div class="invite">
+    <p class="prompt">Which day would you choose to go on a date with me?</p>
+
+    <div class="cal">
+      <div class="cal-head">
+        <button type="button" class="nav" id="prev" aria-label="Tháng trước">&#8249;</button>
+        <h2 id="monthLabel">September 2026</h2>
+        <button type="button" class="nav" id="next" aria-label="Tháng sau">&#8250;</button>
+      </div>
+      <div class="dow" aria-hidden="true">
+        <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <p class="picked" id="picked"></p>
+
+    <div class="plan">
+      <div class="plan-head">
+        <div class="eyebrow" id="planKind"></div>
+        <div class="when" id="planWhen"></div>
+      </div>
+      <ul class="stops" id="stops"></ul>
+
+      <div class="send">
+        <label for="note">Nhắn gì cho Bách không?</label>
+        <textarea id="note" rows="3" placeholder="Không bắt buộc đâu..."></textarea>
+        <button type="button" class="go" id="go">Gửi cho Bách</button>
+        <p class="status" id="status"></p>
+      </div>
+
+      <button type="button" class="again" id="again">chọn lại ngày khác</button>
+    </div>
   </div>
 </div>
+
 <div class="vignette"></div>
 <p class="hint" id="hint">chạm vào màn hình để thả thêm tim</p>
+
+<!-- Gửi qua form ẩn: cách này không dính CORS nên chạy được cả khi mở file trực tiếp -->
+<iframe name="fsFrame" id="fsFrame" style="display:none" title="gui"></iframe>
+<form id="fsForm" method="POST" target="fsFrame" style="display:none"></form>
+
 <script>
 (function(){
   var back = document.getElementById('back');
@@ -314,7 +716,6 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var W = 0, H = 0, DPR = 1;
-
   var PALETTE = ['#FF2E63', '#FF4C7A', '#FF6B95', '#FFA8BF', '#FFC9A0'];
 
   function resize(){
@@ -384,7 +785,6 @@
       color: pick(PALETTE),
       alpha: depth ? rand(0.72, 1) : rand(0.3, 0.6),
       glow: depth ? rand(10, 26) : rand(14, 34),
-      burst: false,
       vx: 0,
       baseX: 0
     };
@@ -397,18 +797,9 @@
     var area = W * H;
     var farCount = Math.round(Math.min(46, Math.max(16, area / 20000)));
     var nearCount = Math.round(Math.min(38, Math.max(14, area / 25000)));
-    for (var i = 0; i < farCount; i++){
-      var f = makeHeart(0);
-      f.y = rand(-H, H);
-      f.baseX = f.x;
-      far.push(f);
-    }
-    for (var j = 0; j < nearCount; j++){
-      var n = makeHeart(1);
-      n.y = rand(-H, H);
-      n.baseX = n.x;
-      near.push(n);
-    }
+    var i, f, n;
+    for (i = 0; i < farCount; i++){ f = makeHeart(0); f.y = rand(-H, H); f.baseX = f.x; far.push(f); }
+    for (i = 0; i < nearCount; i++){ n = makeHeart(1); n.y = rand(-H, H); n.baseX = n.x; near.push(n); }
   }
 
   function recycle(h, depth){
@@ -497,11 +888,7 @@
     var reshaped = Math.abs(window.innerWidth - lastW) > 2 ||
                    Math.abs(window.innerHeight - lastH) > 140;
     resize();
-    if (reshaped){
-      lastW = window.innerWidth;
-      lastH = window.innerHeight;
-      seed();
-    }
+    if (reshaped){ lastW = window.innerWidth; lastH = window.innerHeight; seed(); }
     if (reduce) render();
   });
 
@@ -532,6 +919,7 @@
   };
 })();
 
+/* ---- Step 1: the question, and the button that won't be caught ---- */
 (function(){
   var yes = document.getElementById('yes');
   var no = document.getElementById('no');
@@ -539,9 +927,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var TAUNTS = ['Không', 'Không?', 'Chắc chưa?', 'Nghĩ kỹ đi', 'Đừng mà', 'Thật hả?', 'Bấm CÓ đi', 'Hụt rồi'];
-  var dodges = 0;
-  var answered = false;
-  var ready = false;
+  var dodges = 0, answered = false, ready = false;
   setTimeout(function(){ ready = true; }, 2600);
 
   function overlaps(a, b, pad){
@@ -556,7 +942,6 @@
     lastDodge = now;
 
     var r = no.getBoundingClientRect();
-
     if (!no.classList.contains('loose')){
       no.style.left = r.left + 'px';
       no.style.top = r.top + 'px';
@@ -585,7 +970,6 @@
     dodges++;
     no.textContent = TAUNTS[Math.min(dodges, TAUNTS.length - 1)];
     yes.style.transform = 'scale(' + (1 + Math.min(dodges * 0.07, 0.75)) + ')';
-
     if (hint) hint.classList.add('gone');
   }
 
@@ -618,24 +1002,237 @@
   yes.addEventListener('click', function(){
     if (answered) return;
     answered = true;
-    document.body.classList.add('done');
+    no.style.display = 'none';
+    document.body.classList.add('asked');
     if (hint) hint.classList.add('gone');
     if (reduce) return;
 
     window.HeartRain.thicken();
-
     var n = 0;
     var wave = setInterval(function(){
       window.HeartRain.burst(
         Math.random() * window.innerWidth,
         Math.random() * window.innerHeight * 0.8 + window.innerHeight * 0.1
       );
-      if (++n >= 12){
-        clearInterval(wave);
-        window.HeartRain.burst(window.innerWidth / 2, window.innerHeight / 2);
-      }
+      if (++n >= 10) clearInterval(wave);
     }, 130);
   });
+})();
+
+/* ---- Step 2: the 2026 calendar ---- */
+(function(){
+  var YEAR = 2026;
+  var MONTHS = ['January','February','March','April','May','June',
+                'July','August','September','October','November','December'];
+  var MONTHS_VI = ['tháng 1','tháng 2','tháng 3','tháng 4','tháng 5','tháng 6',
+                   'tháng 7','tháng 8','tháng 9','tháng 10','tháng 11','tháng 12'];
+
+  var grid = document.getElementById('grid');
+  var label = document.getElementById('monthLabel');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var picked = document.getElementById('picked');
+
+  // Anything before today is in the past — dim it, and don't let it be chosen.
+  var now = new Date();
+  var todayKey = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+
+  // Open on the current month when we're inside 2026, otherwise on January.
+  var month = now.getFullYear() === YEAR ? now.getMonth() : 0;
+  var chosen = null;
+
+  function daysIn(m){ return new Date(YEAR, m + 1, 0).getDate(); }
+
+  // Monday-first offset: JS gives Sunday as 0, we want Monday as 0.
+  function offset(m){ return (new Date(YEAR, m, 1).getDay() + 6) % 7; }
+
+  function render(){
+    label.textContent = MONTHS[month] + ' ' + YEAR;
+    prev.disabled = month === 0;
+    next.disabled = month === 11;
+    grid.textContent = '';
+
+    var i, blank;
+    for (i = 0; i < offset(month); i++){
+      blank = document.createElement('div');
+      blank.className = 'day empty';
+      grid.appendChild(blank);
+    }
+
+    for (var d = 1; d <= daysIn(month); d++){
+      var key = YEAR * 10000 + (month + 1) * 100 + d;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day';
+      b.textContent = d;
+      if (key < todayKey){
+        b.classList.add('past');
+        b.disabled = true;
+      }
+      if (chosen === key) b.classList.add('chosen');
+      b.dataset.key = key;
+      b.dataset.day = d;
+      grid.appendChild(b);
+    }
+  }
+
+  // ---- Lịch trình buổi hẹn. Sửa giờ và nội dung ngay ở đây ----
+  var PLAN = {
+    kind: 'Buổi tối hôm đó',
+    stops: [
+      ['18:00', 'Bách đón Quỳnh Anh', 'Ở nhà chủ tịch Linh'],
+      ['19:00', 'Mình đi ăn', 'Haidilao hoặc Manwah, tuỳ Quỳnh Anh chọn'],
+      ['21:30', 'Xem phim hoặc cà phê', 'Nếu Quỳnh Anh chưa muốn đi xem phim thì Bách đã tìm được quán để ngồi nói chuyện rồi'],
+      ['23:30', 'Bách đưa Quỳnh Anh về nhà', 'Và tặng quà']
+    ]
+  };
+
+  var DOW_VI = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+  var stopsEl = document.getElementById('stops');
+  var planKind = document.getElementById('planKind');
+  var planWhen = document.getElementById('planWhen');
+  var again = document.getElementById('again');
+  var chosenDay = null, chosenMonth = null;
+
+  function showPlan(){
+    var plan = PLAN;
+    var d = new Date(YEAR, chosenMonth, chosenDay);
+
+    planKind.textContent = plan.kind;
+    planWhen.textContent = DOW_VI[d.getDay()] + ', ngày ' + chosenDay + ' ' + MONTHS_VI[chosenMonth] + ', ' + YEAR;
+
+    stopsEl.textContent = '';
+    plan.stops.forEach(function(s, i){
+      var li = document.createElement('li');
+      li.className = 'stop';
+      li.style.setProperty('--i', i);
+
+      var t = document.createElement('time');
+      t.textContent = s[0];
+
+      var what = document.createElement('div');
+      what.className = 'what';
+      var b = document.createElement('b');
+      b.textContent = s[1];
+      var sp = document.createElement('span');
+      sp.textContent = s[2];
+      what.appendChild(b);
+      what.appendChild(sp);
+
+      li.appendChild(t);
+      li.appendChild(what);
+      stopsEl.appendChild(li);
+    });
+
+    document.body.classList.add('planned');
+    window.HeartRain.burst(window.innerWidth / 2, window.innerHeight * 0.35);
+  }
+
+  again.addEventListener('click', function(){
+    document.body.classList.remove('planned', 'sent');
+    status.textContent = '';
+    status.classList.remove('warn');
+    go.disabled = false;
+    go.textContent = 'Gửi cho Bách';
+  });
+
+  // ---- Sending the answer back ----
+  // Đổi INBOX thành email của bạn (hoặc mã token FormSubmit sau khi kích hoạt).
+  var INBOX = 'tungbach086@gmail.com';
+
+  var note = document.getElementById('note');
+  var go = document.getElementById('go');
+  var status = document.getElementById('status');
+
+  go.addEventListener('click', function(){
+    if (!chosenDay) return;
+
+    go.disabled = true;
+    go.textContent = 'Đang gửi...';
+    status.classList.remove('warn');
+    status.textContent = '';
+
+    var d = new Date(YEAR, chosenMonth, chosenDay);
+    var payload = {
+      _subject: 'Quỳnh Anh đã chọn ngày hẹn rồi!',
+      _template: 'table',
+      _captcha: 'false',
+      'Ngay hen': DOW_VI[d.getDay()] + ', ngay ' + chosenDay + ' ' + MONTHS_VI[chosenMonth] + ', ' + YEAR,
+      'Khung gio': '18:00 - 23:30',
+      'Loi nhan': note.value.trim() || '(khong co)',
+      'Gui luc': new Date().toLocaleString('vi-VN')
+    };
+
+    send(payload, function(){
+      document.body.classList.add('sent');
+      status.textContent = 'Đã gửi rồi, Bách sẽ biết ngay thôi.';
+      window.HeartRain.burst(window.innerWidth / 2, window.innerHeight * 0.5);
+    }, function(){
+      go.disabled = false;
+      go.textContent = 'Thử gửi lại';
+      status.classList.add('warn');
+      status.textContent = 'Không gửi được — mạng có vẻ đang trục trặc. Em chụp màn hình gửi cho Bách cũng được nhé.';
+    });
+  });
+
+  // Gửi bằng form ẩn thay vì fetch: form POST không bị CORS chặn, nên chạy
+  // được cả khi trang mở bằng file:// lẫn khi đưa lên web.
+  function send(payload, ok, fail){
+    var frame = document.getElementById('fsFrame');
+    var form = document.getElementById('fsForm');
+
+    form.action = 'https://formsubmit.co/' + INBOX;
+    form.textContent = '';
+    Object.keys(payload).forEach(function(k){
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = k;
+      input.value = payload[k];
+      form.appendChild(input);
+    });
+
+    var settled = false;
+    var timer = setTimeout(function(){
+      if (settled) return;
+      settled = true;
+      frame.onload = null;
+      fail();
+    }, 15000);
+
+    frame.onload = function(){
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      frame.onload = null;
+      ok();
+    };
+
+    form.submit();
+  }
+
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.day');
+    if (!b || b.disabled || b.classList.contains('empty')) return;
+
+    chosen = Number(b.dataset.key);
+    chosenDay = Number(b.dataset.day);
+    chosenMonth = month;
+    render();
+
+    picked.textContent = 'Hẹn nhau ngày ' + chosenDay + ' ' + MONTHS_VI[month] + ' nhé';
+    picked.classList.add('show');
+
+    var r = b.getBoundingClientRect();
+    window.HeartRain.burst(r.left + r.width / 2, r.top + r.height / 2);
+
+    // Cho xem ngày vừa chọn một nhịp, rồi mới mở lịch trình.
+    setTimeout(showPlan, 900);
+  });
+
+  prev.addEventListener('click', function(){ if (month > 0){ month--; render(); } });
+  next.addEventListener('click', function(){ if (month < 11){ month++; render(); } });
+
+  render();
 })();
 </script>
 </body>
